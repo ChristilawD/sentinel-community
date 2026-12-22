@@ -1,0 +1,5 @@
+.DS_Store
+sentinel.conf
+state/
+sentinel.log
+*.zip

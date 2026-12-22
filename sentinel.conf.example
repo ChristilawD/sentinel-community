@@ -1,0 +1,34 @@
+# Sentinel configuration — copy to sentinel.conf and edit.
+# Environment variables with the same names override this file.
+
+# ntfy server. Public https://ntfy.sh works; self-hosting is supported too.
+NTFY_SERVER=https://ntfy.sh
+
+# REQUIRED. Your alert topic. On public ntfy.sh anyone who knows the
+# topic can read your alerts and send you fake ones — treat it like a
+# password and make it long and unguessable, e.g. sentinel-x7k2p9q4wz.
+NTFY_TOPIC=change-me-to-something-unguessable
+
+# Optional access token (protected topics / self-hosted ntfy with auth).
+NTFY_TOKEN=
+
+# Seconds between check cycles.
+INTERVAL=120
+
+# Consecutive failures before a target is declared DOWN and you are
+# alerted. Recovery alerts on the first success. 2 is a good default:
+# it rides out a single dropped packet or a brief reboot.
+FAIL_THRESHOLD=2
+
+# Name used in notification titles. Handy if you run two sentinels.
+SENTINEL_NAME=Sentinel
+
+# Targets, one per line:  TARGET=name|type|address
+#   type ping — address is an IP or hostname
+#   type http — address is a URL; up means HTTP 200 unless a fourth
+#               field gives the expected status code.
+# Names: letters, digits, - and _ only (they become state filenames).
+TARGET=router|ping|192.168.1.1
+TARGET=server|ping|192.168.1.10
+TARGET=nas|ping|192.168.1.20
+TARGET=dashboard|http|http://192.168.1.10:8080/

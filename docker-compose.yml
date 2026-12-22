@@ -1,0 +1,15 @@
+# Sentinel as a container — for a Pi/server instead of (or as well as)
+# the phone. Host networking so ping/HTTP reach your LAN exactly as
+# the host sees it.
+services:
+  sentinel:
+    build: .
+    container_name: sentinel
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - ./sentinel.conf:/sentinel/sentinel.conf:ro
+      - sentinel-data:/sentinel/data
+
+volumes:
+  sentinel-data:
