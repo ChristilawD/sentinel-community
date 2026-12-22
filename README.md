@@ -60,9 +60,35 @@ any Linux box / Raspberry Pi.
 - [ ] In Android settings, exempt HomeDroid from battery
       optimization ("Never sleeping apps" / unrestricted battery),
       or Android may doze it and checks will stall
-- [ ] Turn on HomeDroid's **Battery guard** module if available
-      (charge limiting) and **Wake on LAN** if you want the phone to
-      also wake your server later
+- [ ] Turn on **Wake on LAN** if you want the phone to also wake
+      your server later
+
+#### Battery guard — do this one, it matters
+
+A Sentinel phone lives plugged in 24/7, and an old lithium battery
+held at 100% charge around the clock ages fast: swelling, heat, and
+a much shorter safe life. HomeDroid's **Battery guard** module caps
+the charge level so the battery rests at a partial charge instead —
+the phone still has plenty of reserve to ride out an outage, without
+cooking itself the other 99% of the time.
+
+- [ ] In the HomeDroid dashboard (`http://<phone-ip>:8800`), open
+      **Modules**
+- [ ] Find **Battery guard** and enable it (install it first if it
+      shows as not installed)
+- [ ] Set the charge limit to **80%** — a good balance of outage
+      reserve vs. battery longevity
+- [ ] Leave the phone plugged in; Battery guard manages the rest.
+      Expect the charge level to hover at or below the limit rather
+      than sitting at 100%
+- [ ] Verify after an hour or so: battery level at/below the limit,
+      phone cool to the touch, Sentinel still checking on schedule
+
+No Battery guard module on your build? Use the phone's own battery
+protection instead (Samsung: *Settings → Battery → Battery
+protection → Maximum (80%)*; Pixel: *Adaptive charging / charge
+limit*). Either way, don't run an old phone at a constant 100% —
+and re-check the battery for swelling every few months regardless.
 
 ### 2. Configure Sentinel
 
